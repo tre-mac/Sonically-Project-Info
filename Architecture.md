@@ -81,7 +81,7 @@ The recommender reads the listener's profile, searches the song knowledge base, 
 | Function | Role | Talks to |
 |---|---|---|
 | **Chatbot Lambda** | Chats with the listener, builds their taste profile (genres, artists, energy, avoid, contexts), and saves it. Asks at most 10 questions. | Bedrock (Claude Haiku 4.5), DynamoDB `Profiles` (read + write) |
-| **Prompt Lambda** | Takes a mood, reads the listener's profile, searches the knowledge base, and has the AI pick songs that fit. | Bedrock Knowledge Base, Bedrock (Claude Haiku 4.5), DynamoDB `Profiles` (read only) |
+| **Prompt Lambda** | Takes a mood, reads the listener's profile, searches the knowledge base, and scores songs on both their numbers and the AI's judgment. Always returns 8 songs. | Bedrock Knowledge Base, Bedrock (Claude Haiku 4.5), DynamoDB `Profiles` (read only) |
 
 - Both are Python and use only the AWS SDK built into Lambda, so each deploys as a single file.
 - **Why:** pay only per request, scale automatically, and no servers to patch.
@@ -92,9 +92,15 @@ The recommender reads the listener's profile, searches the song knowledge base, 
 - **Why:** no model hosting, and Haiku is a fast, low-cost model that reliably returns structured JSON.
 
 ### Bedrock Knowledge Base
-- The song catalog the recommender searches. Songs are matched to moods using **valence** (how positive a song sounds, 0 to 1) and **energy** (how intense it feels, 0 to 1).
-- The Prompt Lambda first **retrieves** matching songs from the knowledge base, then asks the model to **pick** the best ones. The model is told to use only songs from the knowledge base.
-- **Why:** recommendations come from real song data instead of the AI making songs up.
+- The song catalog the recommender searches (a managed knowledge base). Each song has a **valence** (how positive it sounds, 0 to 1), an **energy** (how intense it feels, 0 to 1), and a **mood** score, which is valence × energy.
+- How the Prompt Lambda picks songs:
+  1. **Targets:** the AI turns the listener's request and taste profile into a target valence and energy. The target mood is valence × energy.
+  2. **Search:** the Lambda retrieves 20 matching songs from the knowledge base.
+  3. **Numbers score (60%):** each song is scored by how close its valence, energy, and mood are to the targets. The 15 closest go on to the next step.
+  4. **AI score (40%):** the AI scores each of those 15 for what numbers can't capture: the feeling and situation in the request, genre and style, the listener's favorite artists, and whether it would be a fresh discovery.
+  5. **Result:** the two scores are combined (60% numbers, 40% AI), and the top 8 songs are returned, each with a short reason.
+- The AI only scores songs from the knowledge base, and songs by artists the listener said to avoid are removed.
+- **Why:** recommendations come from real song data instead of the AI making songs up, the numbers keep them true to the mood, and the AI adds some judgment and variety.
 
 ### Amazon DynamoDB
 | Table | Key | Holds | Written by | Read by |
