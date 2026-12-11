@@ -38,4 +38,4 @@ Sonically remembers your music taste, not your conversations. Chat messages are 
 
 ---
 
-*How it's built: [Architecture.md](Architecture.md) · Who built it: [abouttheteam.md](abouttheteam.md)*
+*How it's built: [02-Architecture.md](02-Architecture.md) · Who built it: [04-Team.md](04-Team.md)*
