@@ -2,6 +2,8 @@
 
 **Sonically finds the right song for how you feel right now.**
 
+**Live app:** [https://d3g8axe8fn9xir.cloudfront.net/index.html](https://d3g8axe8fn9xir.cloudfront.net/index.html)
+
 ---
 
 ## Why we built Sonically
@@ -38,4 +40,4 @@ Sonically remembers your music taste, not your conversations. Chat messages are 
 
 ---
 
-*How it's built: [Architecture.md](Architecture.md) · Who built it: [abouttheteam.md](abouttheteam.md)*
+*How it's built: [02-Architecture.md](02-Architecture.md) · Who built it: [04-Team.md](04-Team.md)*
