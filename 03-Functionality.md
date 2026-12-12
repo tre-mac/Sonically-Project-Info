@@ -16,6 +16,6 @@ https://github.com/user-attachments/assets/caaf209e-dbfc-4dd5-bf90-06eae5e33090
 
 
 4. **The song recommender reads that profile to personalize results.**
-   When the listener searches a mood (like "hyped for the gym"), the Prompt Lambda looks up their profile in the same `Profiles` table. It combines the mood and the profile to estimate target **valence** (how positive a song sounds) and **energy** (how intense it feels), then searches the song knowledge base, ranks songs by how close they are to those targets, and has the AI pick the best fits. Each recommendation explains why it was chosen, connecting the song to the listener's mood and to what they told the chatbot.
+   When the listener searches a mood (like "hyped for the gym"), the Prompt Lambda looks up their profile in the same `Profiles` table. It combines the mood and the profile to estimate target **valence** (how positive a song sounds), **energy** (how intense it feels), and **mood** (valence × energy), then searches the song knowledge base. Each song is scored 60% on how close its values are to those targets and 40% on the AI's own judgment of how well it fits the listener, and the top 8 are shown. Each recommendation explains why it was chosen, connecting the song to the listener's mood and to what they told the chatbot.
 
 **The result:** the more a listener chats, the more personal their recommendations get. And because the profile lives in DynamoDB, not just the browser, the two AI features share one memory of each listener.
