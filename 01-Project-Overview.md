@@ -2,6 +2,8 @@
 
 **Sonically finds the right song for how you feel right now.**
 
+**Live app:** [https://d3g8axe8fn9xir.cloudfront.net/index.html](https://d3g8axe8fn9xir.cloudfront.net/index.html)
+
 ---
 
 ## Why we built Sonically
